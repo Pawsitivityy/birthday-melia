@@ -1,0 +1,587 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --text-light: #fff7fb;
+  --text-soft: #ffe6f1;
+  --pink-1: #ff93bc;
+  --pink-2: #ff6aa2;
+  --pink-3: #d65f90;
+  --glass: rgba(255, 255, 255, 0.14);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  color: white;
+  background:
+    linear-gradient(rgba(72, 17, 48, 0.5), rgba(130, 35, 86, 0.5)),
+    linear-gradient(135deg, #d69bb2, #b67e9a, #8e5d79);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.06), rgba(0,0,0,0.18));
+  z-index: 0;
+}
+
+.puzzle-page {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 100vh;
+  padding: 42px 24px 50px;
+}
+
+.page-head {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto 30px;
+}
+
+.eyebrow {
+  color: var(--text-soft);
+  font-size: 1rem;
+  margin-bottom: 10px;
+  letter-spacing: 0.4px;
+}
+
+.page-head h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 4.4rem;
+  line-height: 1.1;
+  color: var(--text-light);
+  text-shadow: 0 4px 20px rgba(0,0,0,0.22);
+  margin-bottom: 14px;
+}
+
+.lead {
+  max-width: 760px;
+  margin: 0 auto;
+  color: #fff1f7;
+  line-height: 1.8;
+  font-size: 1.02rem;
+}
+
+.game-layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(300px, 380px);
+  gap: 24px;
+  align-items: start;
+}
+
+.glass-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  border-radius: 28px;
+}
+
+.board-panel {
+  padding: 22px;
+}
+
+.board-top-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.stat-box {
+  background: rgba(255,255,255,0.13);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 20px;
+  padding: 14px 16px;
+  text-align: center;
+}
+
+.stat-box span {
+  display: block;
+  font-size: 0.85rem;
+  color: #ffe6ef;
+  margin-bottom: 5px;
+}
+
+.stat-box strong {
+  font-size: 1.25rem;
+  color: white;
+}
+
+.puzzle-board-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 24px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+.puzzle-board {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+}
+
+.hint-overlay {
+  position: absolute;
+  inset: 8px;
+  border-radius: 18px;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(0.98);
+  transition: all 0.35s ease;
+  z-index: 1;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25);
+}
+
+.hint-overlay.show {
+  opacity: 0.75;
+  transform: scale(1);
+}
+
+.tile {
+  position: relative;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  background-size: cover;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  touch-action: manipulation;
+}
+
+.tile:hover {
+  transform: scale(0.98);
+}
+
+.tile.selected {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 10px 26px rgba(255, 106, 162, 0.35);
+  transform: scale(0.97);
+}
+
+.tile.correct::after {
+  content: "✓";
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.92);
+  color: #d74b89;
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.tile.dragging {
+  opacity: 0.6;
+}
+
+.board-progress {
+  margin-top: 16px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.15);
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffd1e2, #ff86b6, #ff5c99);
+  transition: width 0.3s ease;
+}
+
+.board-note {
+  margin-top: 12px;
+  color: #ffedf5;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.control-panel {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.panel-title {
+  font-weight: 700;
+  color: white;
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+
+.photo-preview-box,
+.difficulty-box,
+.game-info {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 22px;
+  padding: 16px;
+}
+
+.preview-image {
+  width: 100%;
+  border-radius: 16px;
+  display: block;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.15);
+}
+
+.difficulty-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.difficulty-btn {
+  flex: 1;
+  min-width: 82px;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #783458;
+  background: rgba(255,255,255,0.88);
+  transition: all 0.25s ease;
+}
+
+.difficulty-btn.active,
+.difficulty-btn:hover {
+  background: linear-gradient(135deg, #ff98c0, #ff6aa2);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.control-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.control-btn {
+  border: none;
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.control-btn.primary {
+  grid-column: 1 / -1;
+  color: white;
+  background: linear-gradient(135deg, #ff7eb3, #ff4f8b);
+  box-shadow: 0 10px 25px rgba(255, 79, 139, 0.3);
+}
+
+.control-btn.secondary {
+  color: #7a3258;
+  background: rgba(255,255,255,0.92);
+}
+
+.control-btn:hover {
+  transform: translateY(-3px);
+}
+
+.game-info ul {
+  padding-left: 18px;
+  color: #fff0f7;
+  line-height: 1.8;
+  font-size: 0.95rem;
+}
+
+.back-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  padding: 14px 18px;
+  border-radius: 999px;
+  color: white;
+  background: rgba(255,255,255,0.13);
+  border: 1px solid rgba(255,255,255,0.18);
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,0.18);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0,0,0,0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.modal.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  background: rgba(255, 245, 250, 0.98);
+  color: #6a2144;
+  border-radius: 28px;
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+  animation: popupScale 0.35s ease;
+}
+
+.modal-card h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  background: rgba(0,0,0,0.06);
+  color: #7d355c;
+}
+
+.modal-preview-image {
+  width: 100%;
+  border-radius: 18px;
+  display: block;
+}
+
+.success-text {
+  color: #7c355a;
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+.success-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.success-stat {
+  background: rgba(255, 122, 174, 0.1);
+  border-radius: 18px;
+  padding: 12px;
+}
+
+.success-stat span {
+  display: block;
+  font-size: 0.85rem;
+  color: #8d4167;
+  margin-bottom: 6px;
+}
+
+.success-stat strong {
+  color: #d84c8a;
+  font-size: 1.1rem;
+}
+
+.success-love {
+  font-weight: 700;
+  color: #c83c7d;
+  margin-bottom: 18px;
+}
+
+.success-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  text-decoration: none;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.action-btn.primary {
+  color: white;
+  background: linear-gradient(135deg, #ff7eb3, #ff4f8b);
+}
+
+.action-btn.secondary {
+  color: #7a3258;
+  background: rgba(0,0,0,0.06);
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Floating Hearts */
+.hearts-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  color: rgba(255,255,255,0.7);
+  animation: floatHeart linear forwards;
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes popupScale {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .control-panel {
+    order: 2;
+  }
+
+  .board-panel {
+    order: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .puzzle-page {
+    padding: 30px 14px 34px;
+  }
+
+  .page-head h1 {
+    font-size: 3.2rem;
+  }
+
+  .lead {
+    font-size: 0.96rem;
+  }
+
+  .board-panel,
+  .control-panel {
+    padding: 16px;
+    border-radius: 22px;
+  }
+
+  .board-top-stats {
+    gap: 10px;
+  }
+
+  .stat-box {
+    padding: 12px 10px;
+  }
+
+  .stat-box strong {
+    font-size: 1.05rem;
+  }
+
+  .control-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .success-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-card h2 {
+    font-size: 2.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-head h1 {
+    font-size: 2.7rem;
+  }
+
+  .eyebrow {
+    font-size: 0.92rem;
+  }
+
+  .board-note,
+  .game-info ul {
+    font-size: 0.9rem;
+  }
+
+  .difficulty-buttons {
+    flex-direction: column;
+  }
+}

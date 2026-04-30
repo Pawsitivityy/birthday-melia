@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lagu Favorit Kita</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="lagu.css" />
+</head>
+
+<body>
+    <div class="overlay"></div>
+    <div class="hearts-container" id="hearts-container"></div>
+
+    <main class="music-page">
+        <section class="music-header">
+            <p class="music-subtitle">A song that reminds me of you 💖</p>
+            <h1>LANY – you!</h1>
+            <p class="music-desc">
+                Lagu ini selalu bikin aku inget kamu. Coba play yaa, terus baca liriknya ✨
+            </p>
+        </section>
+
+        <section class="music-layout">
+            <!-- Left: Player Card -->
+            <div class="player-card glass-card">
+                <div class="cover-wrap">
+                    <img src="image/12.JPG" alt="Cover lagu kita" class="cover-image" id="coverImage">
+                    <div class="cover-glow"></div>
+                </div>
+
+                <div class="track-info">
+                    <h2>LANY – you!</h2>
+                    <p>Our favorite song</p>
+                </div>
+
+                <audio id="audioPlayer">
+                    <source src="lagu/LANY - you! (Lyrics) - Finding Sounds.mp3" type="audio/mpeg">
+                    Browser kamu tidak mendukung audio.
+                </audio>
+
+                <div class="progress-section">
+                    <input type="range" id="progressBar" value="0" min="0" max="100">
+                    <div class="time-row">
+                        <span id="currentTime">00:00</span>
+                        <span id="duration">00:00</span>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button class="control-btn secondary" id="restartBtn">↺</button>
+                    <button class="control-btn play-btn" id="playPauseBtn">▶</button>
+                    <button class="control-btn secondary" id="muteBtn">🔊</button>
+                </div>
+
+                <div class="volume-wrap">
+                    <span>Volume</span>
+                    <input type="range" id="volumeBar" min="0" max="1" step="0.01" value="1">
+                </div>
+
+                <div class="now-playing">
+                    <p class="now-playing-label">Now Playing</p>
+                    <p class="now-playing-line" id="nowPlayingLine">Tekan play untuk mulai 💕</p>
+                </div>
+            </div>
+
+            <!-- Right: Lyrics -->
+            <div class="lyrics-card glass-card">
+                <div class="lyrics-head">
+                    <h3>Lyrics</h3>
+                    
+                </div>
+
+                <div class="lyrics-box" id="lyricsBox"></div>
+            </div>
+        </section>
+
+        <a href="menu.html" class="back-btn">← Kembali ke Menu</a>
+    </main>
+
+    <script src="lagu.js"></script>
+</body>
+
+</html>

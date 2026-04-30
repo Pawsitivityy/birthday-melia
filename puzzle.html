@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Puzzle Kenangan Kita</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="puzzle.css" />
+</head>
+
+<body>
+    <div class="overlay"></div>
+    <div class="hearts-container" id="hearts-container"></div>
+
+    <!-- Preview Modal -->
+    <div class="modal" id="previewModal">
+        <div class="modal-card preview-card">
+            <button class="modal-close" id="closePreviewBtn">&times;</button>
+            <h2>Preview Foto Kita 💕</h2>
+            <img id="modalPreviewImage" class="modal-preview-image" alt="Preview foto puzzle">
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-card success-card">
+            <h2>Yeaay, berhasil! 🎉</h2>
+            <p class="success-text">
+                Kamu berhasil menyusun puzzle kenangan kita dengan sempurna 💖
+            </p>
+
+            <div class="success-stats">
+                <div class="success-stat">
+                    <span>⏱ Waktu</span>
+                    <strong id="finalTime">00:00</strong>
+                </div>
+                <div class="success-stat">
+                    <span>🔄 Langkah</span>
+                    <strong id="finalMoves">0</strong>
+                </div>
+                <div class="success-stat">
+                    <span>🧩 Level</span>
+                    <strong id="finalLevel">3 x 3</strong>
+                </div>
+            </div>
+
+            <p class="success-love">Aku sayang kamu selalu ✨</p>
+
+            <div class="success-actions">
+                <button class="action-btn primary" id="playAgainBtn">Main Lagi</button>
+                <a href="menu.html" class="action-btn secondary">Kembali ke Menu</a>
+            </div>
+        </div>
+    </div>
+
+    <main class="puzzle-page">
+        <section class="page-head">
+            <p class="eyebrow">A little challenge for you, sayang 💖</p>
+            <h1>Puzzle Kenangan Kita</h1>
+            <p class="lead">
+                Susun foto ini sampai sempurna. Bisa klik 2 potongan untuk menukar posisi,
+                atau drag & drop kalau main di desktop.
+            </p>
+        </section>
+
+        <section class="game-layout">
+            <!-- Board -->
+            <div class="board-panel glass-card">
+                <div class="board-top-stats">
+                    <div class="stat-box">
+                        <span>Moves</span>
+                        <strong id="movesCount">0</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span>Time</span>
+                        <strong id="timer">00:00</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span>Progress</span>
+                        <strong id="progressText">0%</strong>
+                    </div>
+                </div>
+
+                <div class="puzzle-board-wrap" id="boardWrap">
+                    <div class="hint-overlay" id="hintOverlay"></div>
+                    <div class="puzzle-board" id="puzzleBoard"></div>
+                </div>
+
+                <div class="board-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <p class="board-note">
+                    💡 Tips: klik satu potongan lalu klik potongan lain untuk menukar posisi.
+                </p>
+            </div>
+
+            <!-- Controls -->
+            <aside class="control-panel glass-card">
+                <div class="photo-preview-box">
+                    <p class="panel-title">Foto Asli</p>
+                    <img id="previewImage" class="preview-image" alt="Preview foto asli">
+                </div>
+
+                <div class="difficulty-box">
+                    <p class="panel-title">Pilih Level</p>
+                    <div class="difficulty-buttons">
+                        <button class="difficulty-btn active" data-size="3">3 x 3</button>
+                        <button class="difficulty-btn" data-size="4">4 x 4</button>
+                        <button class="difficulty-btn" data-size="5">5 x 5</button>
+                    </div>
+                </div>
+
+                <div class="control-buttons">
+                    <button class="control-btn primary" id="shuffleBtn">Acak Ulang</button>
+                    <button class="control-btn secondary" id="hintBtn">Hint</button>
+                    <button class="control-btn secondary" id="previewBtn">Preview</button>
+                </div>
+
+                <div class="game-info">
+                    <p class="panel-title">Cara Main</p>
+                    <ul>
+                        <li>Klik dua potongan untuk menukar posisi.</li>
+                        <li>Atau drag & drop jika main di laptop/PC.</li>
+                        <li>Gunakan hint jika kamu butuh bantuan.</li>
+                        <li>Selesaikan puzzle untuk membuka pesan manis 💕</li>
+                    </ul>
+                </div>
+
+                <a href="menu.html" class="back-btn">← Kembali ke Menu</a>
+            </aside>
+        </section>
+    </main>
+
+    <script src="puzzle.js"></script>
+</body>
+
+</html>

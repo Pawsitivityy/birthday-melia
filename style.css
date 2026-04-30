@@ -1,0 +1,465 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  background: linear-gradient(rgba(72, 17, 48, 0.55), rgba(130, 35, 86, 0.55)),
+    url('images/bg.jpg') center/cover no-repeat;
+  color: white;
+}
+
+/* Overlay tambahan supaya teks lebih jelas */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.25));
+  z-index: 0;
+}
+
+.hero {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 80px;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.content {
+  max-width: 760px;
+  text-align: center;
+  padding: 30px;
+  animation: fadeUp 1.2s ease;
+}
+
+.subtitle {
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+  color: #ffdbe9;
+}
+
+.content h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 5rem;
+  line-height: 1.1;
+  font-weight: 700;
+  margin-bottom: 18px;
+  color: #fff7fb;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.description {
+  font-size: 1.08rem;
+  line-height: 1.8;
+  max-width: 680px;
+  margin: 0 auto 28px;
+  color: #fff1f7;
+}
+
+.btn-romantic {
+  border: none;
+  outline: none;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff7eb3, #ff4f8b);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(255, 79, 139, 0.35);
+  transition: all 0.3s ease;
+}
+
+.btn-romantic:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 16px 30px rgba(255, 79, 139, 0.45);
+}
+
+/* Polaroid */
+.polaroid-group {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 240px;
+  pointer-events: none;
+}
+
+.left-group {
+  left: 25px;
+}
+
+.right-group {
+  right: 25px;
+}
+
+.polaroid {
+  position: absolute;
+  width: 150px;
+  background: #fff;
+  padding: 10px 10px 22px 10px;
+  border-radius: 4px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  transition: transform 0.4s ease;
+}
+
+.polaroid img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+  border-radius: 2px;
+}
+
+/* Posisi diagonal kiri */
+.p1 {
+  top: 70px;
+  left: 10px;
+  transform: rotate(-12deg);
+}
+
+.p2 {
+  top: 260px;
+  left: 40px;
+  transform: rotate(-6deg);
+}
+
+.p3 {
+  top: 470px;
+  left: 15px;
+  transform: rotate(-14deg);
+}
+
+/* Posisi diagonal kanan */
+.p4 {
+  top: 80px;
+  right: 20px;
+  transform: rotate(12deg);
+}
+
+.p5 {
+  top: 270px;
+  right: 45px;
+  transform: rotate(6deg);
+}
+
+.p6 {
+  top: 480px;
+  right: 10px;
+  transform: rotate(14deg);
+}
+
+/* Sedikit animasi */
+.polaroid-left {
+  animation: floatLeft 4s ease-in-out infinite;
+}
+
+.polaroid-right {
+  animation: floatRight 4s ease-in-out infinite;
+}
+
+.polaroid:hover {
+  transform: scale(1.05);
+}
+
+/* Popup */
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.35s ease;
+  z-index: 99;
+}
+
+.popup.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.popup-card {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #6a2144;
+  border-radius: 24px;
+  padding: 35px 28px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  animation: popupScale 0.4s ease;
+}
+
+.popup-card h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.7rem;
+  margin-bottom: 14px;
+}
+
+.popup-card p {
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+
+.popup-love {
+  font-weight: 700;
+  color: #d63384;
+}
+
+.close-btn {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-size: 1.8rem;
+  color: #b24d74;
+  cursor: pointer;
+}
+
+/* Floating hearts */
+.hearts-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 18px;
+  animation: floatHeart linear forwards;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatLeft {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--rotate, -10deg));
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(var(--rotate, -10deg));
+  }
+}
+
+@keyframes floatRight {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--rotate, 10deg));
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(var(--rotate, 10deg));
+  }
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-110vh) scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes popupScale {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsif */
+@media (max-width: 1024px) {
+  .content h1 {
+    font-size: 4rem;
+  }
+
+  .polaroid-group {
+    width: 180px;
+  }
+
+  .polaroid {
+    width: 120px;
+  }
+
+  .polaroid img {
+    height: 140px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    overflow-y: auto;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 30px 16px 40px;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .content {
+    max-width: 100%;
+    padding: 10px 6px;
+    order: 2;
+  }
+
+  .subtitle {
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+  }
+
+  .content h1 {
+    font-size: 3rem;
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+
+  .description {
+    font-size: 0.98rem;
+    line-height: 1.7;
+    margin-bottom: 22px;
+  }
+
+  .btn-romantic {
+    padding: 12px 24px;
+    font-size: 0.95rem;
+  }
+
+  /* Polaroid tetap tampil di mobile */
+  .polaroid-group {
+    position: static;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 10px;
+    pointer-events: auto;
+  }
+
+  .left-group {
+    order: 1;
+  }
+
+  .right-group {
+    order: 3;
+  }
+
+  .polaroid {
+    position: relative;
+    width: 90px;
+    padding: 6px 6px 14px 6px;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+  }
+
+  .polaroid img {
+    height: 100px;
+  }
+
+  /* Rotasi tetap ada supaya estetik */
+  .p1 {
+    transform: rotate(-10deg);
+  }
+
+  .p2 {
+    transform: rotate(-4deg);
+  }
+
+  .p3 {
+    transform: rotate(-8deg);
+  }
+
+  .p4 {
+    transform: rotate(10deg);
+  }
+
+  .p5 {
+    transform: rotate(4deg);
+  }
+
+  .p6 {
+    transform: rotate(8deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 24px 14px 32px;
+    gap: 16px;
+  }
+
+  .content h1 {
+    font-size: 2.6rem;
+  }
+
+  .subtitle {
+    font-size: 0.88rem;
+  }
+
+  .description {
+    font-size: 0.92rem;
+  }
+
+  .polaroid-group {
+    gap: 8px;
+  }
+
+  .polaroid {
+    width: 76px;
+    padding: 5px 5px 12px 5px;
+  }
+
+  .polaroid img {
+    height: 84px;
+  }
+}

@@ -1,0 +1,124 @@
+/* Styling dasar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(rgba(72, 17, 48, 0.5), rgba(130, 35, 86, 0.5)),
+    linear-gradient(135deg, #d69bb2, #b67e9a, #8e5d79);
+  color: white;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.06), rgba(0,0,0,0.18));
+  z-index: 0;
+}
+
+.surat-page {
+  position: relative;
+  z-index: 2;
+  padding: 50px 24px;
+  text-align: center;
+}
+
+.surat-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3.8rem;
+  color: #fff7fb;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  margin-bottom: 20px;
+}
+
+.surat-subtitle {
+  font-size: 1.3rem;
+  color: #ffd1e9;
+  margin-bottom: 40px;
+}
+
+.surat-content {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  padding: 20px 30px;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: left;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+.surat-paragraph {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #ffd1e9;
+  margin-bottom: 20px;
+}
+
+.surat-footer {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.footer-text {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #fff0f7;
+}
+
+.footer-name {
+  font-size: 1.3rem;
+  color: #ffb6d8;
+}
+
+.back-btn {
+  display: inline-block;
+  margin-top: 30px;
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.18);
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,0.18);
+}
+
+/* Floating hearts */
+.hearts-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  color: rgba(255,255,255,0.7);
+  font-size: 16px;
+  animation: floatHeart linear forwards;
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.4);
+    opacity: 0;
+  }
+}
